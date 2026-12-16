@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products | VÉLORA</title>
+
+    <!-- Stylesheets used for the manage products page -->
+    <link rel="stylesheet" href="velora.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="interactions.css">
+    <link rel="stylesheet" href="manage.css">
+</head>
+
+<body>
+    <!-- Top navigation bar with logo and page links -->
+    <header class="site-header">
+        <a class="brand" href="landing.html">
+            VÉLORA
+            <span>THE ART OF DRESSING</span>
+        </a>
+
+        <!-- Links to the main pages of the website -->
+        <nav class="main-nav">
+            <a href="landing.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="try-on.html">Try On</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Link to the latest product collection -->
+        <a class="header-note" href="shop.html">
+            THE NEW COLLECTION ↗
+        </a>
+    </header>
+
+    <!-- Main area for adding, editing, and deleting products -->
+    <main class="manage-page">
+        <!-- Page introduction and administration label -->
+        <p class="eyebrow">VÉLORA ADMINISTRATION</p>
+
+        <h1>Manage products</h1>
+
+        <p class="manage-intro">
+            Add new pieces, update existing product information,
+            or remove products from the catalogue.
+        </p>
+
+        <!-- Form used to add new products or edit existing ones -->
+        <form id="productForm" class="manage-form">
+
+            <!-- Hidden field used to identify a product being edited -->
+            <input type="hidden" id="mongoId">
+
+            <!-- Product information fields -->
+            <label>
+                Product SKU
+                <input id="sku" required placeholder="product-51">
+            </label>
+
+            <label>
+                Product name
+                <input id="name" required>
+            </label>
+
+            <label>
+                Price ($)
+                <input id="price" type="number" min="0" step="0.01" required>
+            </label>
+
+            <label>
+                Category
+                <input id="category" required placeholder="Women's Tops">
+            </label>
+
+            <label>
+                Group
+                <input id="group" required placeholder="Women's">
+            </label>
+
+            <label>
+                Colour
+                <input id="colour" required>
+            </label>
+
+            <label>
+                Sizes (comma separated)
+                <input id="sizes" required placeholder="XS, S, M, L, etc.">
+            </label>
+
+            <label>
+                Image path
+                <input id="image" required placeholder="images/product-51.png">
+            </label>
+
+            <label>
+                Stock
+                <input id="stock" type="number" min="0" value="10">
+            </label>
+
+            <!-- Larger field for the product description -->
+            <label class="wide">
+                Description
+                <textarea id="description" required rows="3"></textarea>
+            </label>
+
+            <!-- Buttons for saving a product or clearing the form -->
+            <div class="manage-actions wide">
+                <button type="submit" id="saveProduct">
+                    ADD PRODUCT
+                </button>
+
+                <button type="button" id="cancelEdit" class="secondary">
+                    CLEAR FORM
+                </button>
+            </div>
+
+            <!-- Displays success messages or errors -->
+            <p id="manageStatus" class="wide" role="status"></p>
+        </form>
+
+        <!-- Heading and button for the current product list -->
+        <div class="manage-list-heading">
+            <h2>Current products</h2>
+
+            <button type="button" id="refreshProducts" class="secondary">
+                REFRESH
+            </button>
+        </div>
+
+        <!-- Products are loaded and displayed here using JavaScript -->
+        <div id="manageProducts" class="manage-products">
+            Loading products…
+        </div>
+    </main>
+
+    <!-- Footer with brand information and copyright -->
+    <footer class="site-footer">
+        <a class="brand" href="landing.html">
+            VÉLORA
+            <span>THE ART OF DRESSING</span>
+        </a>
+
+        <small>© 2026 VÉLORA.</small>
+    </footer>
+
+    <!-- Loads the JavaScript that handles product management -->
+    <script src="manage.js" defer></script>
+</body>
+</html>

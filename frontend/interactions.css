@@ -1,0 +1,432 @@
+
+/* Shared VÉLORA interaction styling */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shop-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.shop-tools input,
+.shop-tools select {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #b9b1a9;
+  background: #fff;
+  color: #292522;
+  font: inherit;
+}
+
+.shop-tools input {
+  flex: 1;
+  min-width: 210px;
+}
+
+.shop-tools select {
+  min-width: 180px;
+}
+
+.results-count {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: #827970;
+}
+
+.product-card[hidden] {
+  display: none !important;
+}
+
+.cart-shortcut {
+  align-self: center;
+  margin-left: auto;
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.cart-shortcut span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: #6f2638;
+  color: #fff;
+  font-size: 11px;
+}
+
+.add-product-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border: 1px solid #292522;
+  background: #292522;
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.add-product-button:hover {
+  background: #6f2638;
+  transform: translateY(-1px);
+}
+
+.size-feedback {
+  min-height: 16px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #6f2638;
+}
+
+.velora-toast {
+  position: fixed;
+  z-index: 9999;
+  right: 22px;
+  bottom: 22px;
+  max-width: min(360px, calc(100vw - 44px));
+  padding: 15px 20px;
+  background: #252321;
+  color: #fff;
+  box-shadow: 0 8px 30px #0003;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: .25s;
+}
+
+.velora-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reading-progress {
+  position: fixed;
+  z-index: 9998;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: #8a4656;
+  transition: width .08s linear;
+}
+
+.contact-status {
+  min-height: 22px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contact-status.success {
+  color: #376b4b;
+}
+
+.message-counter {
+  display: block;
+  margin: 5px 0 12px;
+  text-align: right;
+  color: #827970;
+  font-size: 11px;
+}
+
+.cart-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 70px 24px 100px;
+}
+
+.cart-page h1 {
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 400;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, .8fr);
+  gap: 42px;
+  margin-top: 34px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid #ddd5cd;
+}
+
+.cart-item h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.cart-item p {
+  margin: 4px 0;
+  color: #756d66;
+  font-size: 13px;
+}
+
+.cart-line-price {
+  font-weight: 600 !important;
+  color: #282421 !important;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cart-controls button {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid #bdb5ad;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cart-controls .remove-item {
+  border: 0;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.cart-summary {
+  align-self: start;
+  padding: 25px;
+  background: #f2efeb;
+}
+
+.cart-summary h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  font-size: 17px;
+}
+
+.cart-checkout {
+  width: 100%;
+  padding: 15px;
+  background: #282421;
+  color: white;
+  border: 0;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+.cart-checkout:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.cart-empty {
+  padding: 30px 0;
+  color: #756d66;
+}
+
+.cart-empty a {
+  color: inherit;
+}
+
+@media (max-width: 700px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cart-page {
+    padding: 45px 18px 70px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shop-tools {
+    align-items: stretch;
+  }
+
+  .shop-tools input,
+  .shop-tools select {
+    width: 100%;
+  }
+
+  .cart-shortcut {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Consistent VÉLORA motion and hover effects across pages */
+
+.product-card,
+.value-card,
+.contact-detail,
+.contact-form,
+.story-art,
+.cart-item,
+.feature {
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.product-card:hover,
+.value-card:hover,
+.contact-detail:hover,
+.cart-item:hover {
+  transform: translateY(-5px);
+}
+
+.value-card:hover,
+.contact-form:hover {
+  border-color: rgba(214, 160, 170, .42);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+}
+
+.story-art:hover {
+  transform: translateY(-4px);
+}
+
+.product-image img {
+  transition: transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.055);
+}
+
+.site-header a,
+.main-nav a,
+.category-nav a,
+.footer-links a,
+button,
+.hero-link,
+.outline-link,
+.submit-button,
+.cart-shortcut {
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease,
+              transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+
+button:hover,
+.hero-link:hover,
+.outline-link:hover,
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .18);
+}
+
+.site-header a:hover,
+.main-nav a:hover,
+.footer-links a:hover {
+  opacity: .78;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .value-card,
+  .contact-detail,
+  .contact-form,
+  .story-art,
+  .cart-item,
+  .feature,
+  .reveal-on-scroll,
+  button,
+  a,
+  .product-image img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* "View cart" link shown after adding an item in the shop */
+
+.view-cart-link {
+  margin-left: 10px;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.velora-toast .view-cart-link {
+  color: #e8b9c2;
+}
+
+.velora-toast.has-link.show {
+  pointer-events: auto;
+}
+
+.size-feedback .view-cart-link {
+  margin-left: 4px;
+  color: #6f2638;
+  font-weight: 600;
+}

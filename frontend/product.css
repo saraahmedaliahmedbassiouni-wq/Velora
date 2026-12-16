@@ -1,0 +1,173 @@
+
+/* Main layout and spacing for the product details page */
+.product-detail-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 45px 6% 90px;
+}
+
+/* Link that takes the customer back to the shop */
+.back-to-shop {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+
+/* Places the product image and information side by side */
+.product-detail-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+  gap: 7%;
+  align-items: start;
+}
+
+/* Controls the size and shape of the product image */
+.product-detail-image {
+  aspect-ratio: 3/4;
+  background: #eee;
+  overflow: hidden;
+}
+
+/* Makes the product image fill its area without stretching */
+.product-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Adds spacing around the product information */
+.product-detail-copy {
+  padding: 35px 0;
+}
+
+/* Product name and its font style */
+.product-detail-copy h1 {
+  font: 500 clamp(34px, 5vw, 58px)/1.05 'Cormorant Garamond', serif;
+  margin: 15px 0;
+}
+
+/* Appearance of the product colour and description */
+.detail-colour,
+.detail-description {
+  color: #817a73;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Displays the product price */
+.detail-price {
+  font-size: 18px;
+  margin: 25px 0;
+}
+
+/* Label above the size selection menu */
+.product-detail-copy label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .12em;
+  margin: 30px 0 9px;
+}
+
+/* Size selection menu */
+.product-detail-copy select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #bdb6ae;
+  background-color: #fff;
+  color: #242321;
+  font: inherit;
+  color-scheme: light;
+}
+
+/* Keeps the size options readable */
+.product-detail-copy select option {
+  background-color: #fff;
+  color: #242321;
+}
+
+/* Basic size and border settings for the add-to-cart button */
+.product-detail-copy button {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #bdb6ae;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+/* Final appearance and spacing of the add-to-cart button */
+.product-detail-copy button {
+  margin-top: 12px;
+  background: #242321;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  letter-spacing: .1em;
+  font-size: 11px;
+}
+
+/* Changes the button colour when the customer hovers over it */
+.product-detail-copy button:hover {
+  background: #5a5149;
+}
+
+/* Shows whether the product is available */
+.detail-stock {
+  font-size: 11px;
+  color: #777;
+}
+
+/* Space for messages such as successful cart additions or errors */
+.product-detail-copy #detail-feedback {
+  font-size: 12px;
+  min-height: 20px;
+}
+
+/* Spacing around the product size chart */
+.detail-size-chart {
+  margin: 18px 0;
+}
+
+/* Makes the size chart title clickable */
+.detail-size-chart summary {
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+/* Layout of the size chart table */
+.detail-size-chart table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+/* Borders, spacing, and alignment of size chart cells */
+.detail-size-chart th,
+.detail-size-chart td {
+  border: 1px solid #dedbd6;
+  padding: 7px 5px;
+  text-align: center;
+}
+
+/* Text shown when there is no size chart */
+.detail-size-note {
+  font-size: 11px;
+  color: #777;
+}
+
+/* Adjusts the product details layout for phone screens */
+@media (max-width: 700px) {
+  .product-detail-shell {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .product-detail-copy {
+    padding: 15px 0;
+  }
+}

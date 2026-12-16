@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your VÉLORA order — shipping details, delivery speed, and payment.">
+  <title>Checkout | VÉLORA</title>
+  <link rel="stylesheet" href="velora.css">
+  <link rel="stylesheet" href="interactions.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body class="checkout-body">
+  <a class="skip-link" href="#checkout-main">Skip to checkout form</a>
+
+  <header class="site-header">
+    <a class="brand" href="shop.html" aria-label="VÉLORA home">VÉLORA<span>THE ART OF DRESSING</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="landing.html">Home</a><a href="shop.html">Shop</a><a href="try-on.html">Try On</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="cart.html">Cart <span class="nav-count" data-cart-count>0</span></a>
+    </nav>
+    <a class="header-note" href="cart.html"><span>←</span> RETURN TO CART</a>
+  </header>
+
+  <main id="checkout-main" tabindex="-1">
+    <section class="page-hero bag-hero checkout-hero">
+      <p class="eyebrow">SECURE CHECKOUT · <span data-hero-count>0 PIECES</span></p>
+      <h1 data-hero-title>Complete your order,<br><em>thoughtfully.</em></h1>
+      <p data-hero-copy>Confirm where we should deliver your pieces and select your preferred payment method.</p>
+    </section>
+
+    <section class="bag-section checkout-section" aria-label="Checkout">
+      <ol class="bag-steps" aria-label="Checkout progress">
+        <li class="is-done" data-step="bag"><a href="cart.html"><span>01</span>Cart</a></li>
+        <li class="is-active" data-step="details"><span>02</span>Checkout</li>
+        <li data-step="confirmed"><span>03</span>Confirmed</li>
+      </ol>
+
+      <!-- Shown when user visits checkout with an empty cart -->
+      <div class="bag-empty checkout-empty" data-checkout-empty hidden>
+        <span class="bag-empty-mark" aria-hidden="true">V</span>
+        <h2>Your cart is empty.</h2>
+        <p>Select at least one piece from the collection before proceeding to checkout.</p>
+        <div class="empty-actions">
+          <a class="outline-link" href="shop.html">DISCOVER THE COLLECTION <span>↗</span></a>
+          <a class="ghost-button" href="cart.html">BACK TO CART</a>
+        </div>
+      </div>
+
+      <!-- Main two-column checkout -->
+      <div class="checkout-layout" data-checkout-layout>
+        <form class="checkout-form" data-checkout-form novalidate>
+          <!-- 01 Contact -->
+          <section class="co-block" aria-labelledby="co-contact-heading">
+            <div class="co-block-head">
+              <span class="co-num">01</span>
+              <div>
+                <p class="eyebrow">CONTACT</p>
+                <h2 id="co-contact-heading">Your details</h2>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field wide">
+                <label for="co-name">Full name</label>
+                <input id="co-name" name="name" type="text" autocomplete="name" placeholder="e.g. Nadia Mansour" required minlength="3">
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="co-email">Email address</label>
+                <input id="co-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="co-phone">Phone number</label>
+                <input id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="+20 100 000 0000" required>
+                <small class="field-error"></small>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 Shipping Address -->
+          <section class="co-block" aria-labelledby="co-address-heading">
+            <div class="co-block-head">
+              <span class="co-num">02</span>
+              <div>
+                <p class="eyebrow">SHIPPING ADDRESS</p>
+                <h2 id="co-address-heading">Where shall we send it?</h2>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="co-country">Country / Region</label>
+                <select id="co-country" name="country" autocomplete="country-name" required>
+                  <option value="Egypt">Egypt</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="France">France</option>
+                  <option value="Italy">Italy</option>
+                  <option value="United States">United States</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="co-city">City / Governorate</label>
+                <input id="co-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Alexandria" required minlength="2">
+                <small class="field-error"></small>
+              </div>
+              <div class="field wide">
+                <label for="co-address">Street address</label>
+                <input id="co-address" name="address" type="text" autocomplete="street-address" placeholder="Street name, building number" required minlength="6">
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="co-apt">Apartment / Floor <span class="opt">(optional)</span></label>
+                <input id="co-apt" name="apt" type="text" autocomplete="address-line2" placeholder="Apt 4, 2nd floor">
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="co-postal">Postal / ZIP code <span class="opt">(optional)</span></label>
+                <input id="co-postal" name="postal" type="text" autocomplete="postal-code" placeholder="e.g. 21500">
+                <small class="field-error"></small>
+              </div>
+              <div class="field wide">
+                <label for="co-notes">Delivery notes <span class="opt">(optional)</span></label>
+                <input id="co-notes" name="notes" type="text" maxlength="140" placeholder="Gate code, preferred delivery window, or landmark">
+                <small class="field-error"></small>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03 Delivery Method -->
+          <section class="co-block" aria-labelledby="co-delivery-heading">
+            <div class="co-block-head">
+              <span class="co-num">03</span>
+              <div>
+                <p class="eyebrow">DELIVERY SPEED</p>
+                <h2 id="co-delivery-heading">Choose your courier</h2>
+              </div>
+            </div>
+            <fieldset class="ship-options co-ship-options">
+              <legend class="visually-hidden">Delivery speed</legend>
+              <label class="ship-option">
+                <input type="radio" name="shipping" value="standard" checked>
+                <span><strong>Standard Delivery</strong><small data-eta="standard">3–5 business days</small></span>
+                <em data-ship-price="standard">$8</em>
+              </label>
+              <label class="ship-option">
+                <input type="radio" name="shipping" value="express">
+                <span><strong>Express Courier</strong><small data-eta="express">1–2 business days</small></span>
+                <em data-ship-price="express">$18</em>
+              </label>
+            </fieldset>
+
+            <div class="co-gift-box">
+              <label class="gift-option">
+                <input type="checkbox" data-gift>
+                <span>Gift wrap in signature VÉLORA ribbon <em>+$6</em></span>
+              </label>
+              <div class="gift-note" data-gift-note hidden>
+                <label for="gift-message">Gift message <small data-gift-counter>0/150</small></label>
+                <textarea id="gift-message" maxlength="150" rows="3" placeholder="A few words for them…"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 Payment -->
+          <section class="co-block" aria-labelledby="co-payment-heading">
+            <div class="co-block-head">
+              <span class="co-num">04</span>
+              <div>
+                <p class="eyebrow">PAYMENT</p>
+                <h2 id="co-payment-heading">Payment method</h2>
+              </div>
+            </div>
+
+            <div class="pay-methods" role="radiogroup" aria-label="Payment method">
+              <label class="pay-choice">
+                <input type="radio" name="paymentMethod" value="card" checked>
+                <span class="pay-choice-body">
+                  <strong>Credit / Debit Card</strong>
+                  <small>Visa, Mastercard, Meeza</small>
+                </span>
+                <span class="pay-badge">CARD</span>
+              </label>
+              <label class="pay-choice">
+                <input type="radio" name="paymentMethod" value="cod">
+                <span class="pay-choice-body">
+                  <strong>Cash on Delivery</strong>
+                  <small>Pay when your parcel arrives</small>
+                </span>
+                <span class="pay-badge">COD</span>
+              </label>
+              <label class="pay-choice">
+                <input type="radio" name="paymentMethod" value="wallet">
+                <span class="pay-choice-body">
+                  <strong>Digital Wallet</strong>
+                  <small>InstaPay / Mobile Wallet</small>
+                </span>
+                <span class="pay-badge">WALLET</span>
+              </label>
+            </div>
+
+            <!-- Card details -->
+            <div class="pay-panel" data-pay-panel="card">
+              <div class="form-grid">
+                <div class="field wide">
+                  <label for="co-card-name">Name on card</label>
+                  <input id="co-card-name" name="cardName" type="text" autocomplete="cc-name" placeholder="Name as shown on card" required minlength="3">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field wide">
+                  <label for="co-card-number">Card number <span class="card-brand" data-card-brand>CARD</span></label>
+                  <input id="co-card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="4000 1234 5678 9010" required>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="co-card-expiry">Expiry date</label>
+                  <input id="co-card-expiry" name="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="co-card-cvv">Security code (CVV)</label>
+                  <input id="co-card-cvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- COD details -->
+            <div class="pay-panel pay-info" data-pay-panel="cod" hidden>
+              <p><strong>Pay in cash upon arrival.</strong> Please have the total amount ready for our courier. Our 30-day complimentary return &amp; exchange policy still applies.</p>
+            </div>
+
+            <!-- Wallet details -->
+            <div class="pay-panel" data-pay-panel="wallet" hidden>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="co-wallet-provider">Wallet provider</label>
+                  <select id="co-wallet-provider" name="walletProvider">
+                    <option value="InstaPay">InstaPay</option>
+                    <option value="Vodafone Cash">Vodafone Cash</option>
+                    <option value="Apple Pay">Apple Pay</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="co-wallet-handle">Wallet handle or mobile</label>
+                  <input id="co-wallet-handle" name="walletHandle" type="text" placeholder="e.g. name@instapay or 010...">
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="co-submit-bar">
+            <p class="form-note">Student front-end demo: no real payment is charged and no order is transmitted to a server. Your details stay in this browser only.</p>
+            <div class="co-submit-actions">
+              <a class="ghost-button" href="cart.html">← EDIT CART</a>
+              <button type="submit" class="submit-button co-place-btn">PLACE ORDER <span data-place-total></span> <span>→</span></button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Sticky Order Summary -->
+        <aside class="bag-summary checkout-summary" aria-labelledby="co-summary-title">
+          <div class="co-summary-head">
+            <div>
+              <p class="eyebrow">ORDER SUMMARY</p>
+              <h2 id="co-summary-title">In your bag <span class="muted-count" data-summary-count></span></h2>
+            </div>
+            <a class="text-button" href="cart.html">Edit cart</a>
+          </div>
+
+          <ul class="co-items" data-co-items></ul>
+
+          <form class="promo-form" data-promo-form novalidate>
+            <label for="promo-code">Promo code</label>
+            <div class="promo-row">
+              <input id="promo-code" type="text" autocomplete="off" placeholder="e.g. VELORA10" spellcheck="false">
+              <button type="submit" class="ghost-button">Apply</button>
+            </div>
+            <p class="promo-feedback" data-promo-feedback aria-live="polite"></p>
+          </form>
+
+          <dl class="totals">
+            <div><dt>Subtotal <small data-sub-count></small></dt><dd data-subtotal>$0</dd></div>
+            <div class="discount-row" data-discount-row hidden><dt>Discount <small data-discount-label></small></dt><dd data-discount>−$0</dd></div>
+            <div><dt>Delivery</dt><dd data-shipping>$0</dd></div>
+            <div data-gift-row hidden><dt>Gift wrap</dt><dd>$6</dd></div>
+            <div class="grand-total"><dt>Total</dt><dd data-total>$0</dd></div>
+          </dl>
+          <p class="savings-line" data-savings hidden></p>
+
+          <p class="summary-note">Estimated arrival: <strong data-arrival>—</strong></p>
+          <ul class="assurances">
+            <li><span>✦</span> Complimentary returns within 30 days</li>
+            <li><span>✦</span> Protected front-end checkout demo</li>
+            <li><span>✦</span> Signature VÉLORA packaging</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Step 03: Confirmed Order Page View -->
+      <section class="checkout-confirmed" data-confirmed hidden tabindex="-1" aria-labelledby="confirmed-heading">
+        <span class="confirm-mark" aria-hidden="true">✦</span>
+        <p class="eyebrow">STEP 03 · ORDER CONFIRMED</p>
+        <h2 id="confirmed-heading">Thank you, <em data-confirm-name></em>.</h2>
+        <p class="confirm-lead">
+          Your order <strong data-order-number></strong> has been placed on <span data-confirm-date></span>.
+          Estimated arrival: <strong data-confirm-eta></strong>.
+        </p>
+
+        <div class="confirm-grid">
+          <div class="confirm-card">
+            <p class="eyebrow">SHIPPING TO</p>
+            <dl class="confirm-facts" data-confirm-shipping></dl>
+          </div>
+          <div class="confirm-card">
+            <p class="eyebrow">DELIVERY &amp; PAYMENT</p>
+            <dl class="confirm-facts" data-confirm-meta></dl>
+          </div>
+        </div>
+
+        <div class="checkout-recap confirm-recap" data-confirm-recap></div>
+
+        <div class="confirm-actions-bar">
+          <button type="button" class="ghost-button" data-print-receipt>PRINT RECEIPT</button>
+          <a class="outline-link" href="shop.html">CONTINUE SHOPPING <span>↗</span></a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="shop.html">VÉLORA<span>THE ART OF DRESSING</span></a>
+    <p>Quiet confidence. Lasting style.</p>
+    <div class="footer-links"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart <span data-cart-count>0</span></a></div>
+    <small>© 2026 VÉLORA.</small>
+  </footer>
+
+  <div class="velora-toast bag-toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="cart-catalog.js" defer></script>
+  <script src="velora-store.js" defer></script>
+  <script src="checkout.js" defer></script>
+  <script src="motion.js" defer></script>
+</body>
+</html>

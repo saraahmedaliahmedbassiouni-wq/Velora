@@ -1,0 +1,593 @@
+
+/* VÉLORA standalone checkout page — extends velora.css & cart.css tokens */
+
+.checkout-section {
+  padding-bottom: 40px;
+}
+
+.bag-steps li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+}
+
+.bag-steps li a:hover {
+  color: var(--ivory);
+}
+
+.checkout-empty .empty-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.checkout-empty .outline-link {
+  margin-top: 0;
+}
+
+/* ---------- Two-column layout ---------- */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(310px, .85fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.co-block {
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(100,29,48,.18), rgba(16,13,16,.72));
+  animation: rise .55s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.co-block-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.co-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid rgba(214,160,170,.45);
+  border-radius: 50%;
+  color: var(--gold);
+  font: 16px 'Cormorant Garamond', serif;
+}
+
+.co-block-head h2 {
+  margin: 4px 0 0;
+  font: 500 28px/1.05 'Cormorant Garamond', serif;
+}
+
+/* ---------- Inputs & Validation ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 18px;
+}
+
+.field.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 10px 0 7px;
+  color: #e5d9da;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.field label .opt {
+  color: #8f8287;
+  font-size: 9px;
+  text-transform: lowercase;
+  letter-spacing: .04em;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(244,238,233,.18);
+  border-radius: 0;
+  outline: none;
+  background: rgba(12,10,12,.58);
+  color: var(--ivory);
+  font: 12px 'DM Sans', sans-serif;
+  transition: border-color .25s, background-color .25s;
+}
+
+.form-grid select option {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  border-color: #c58b99;
+  background: rgba(16,13,16,.82);
+}
+
+.form-grid input::placeholder {
+  color: #7e7176;
+}
+
+.field-error {
+  display: block;
+  min-height: 15px;
+  margin-top: 5px;
+  color: #e59ca4;
+  font-size: 10px;
+}
+
+.field.has-error input,
+.field.has-error select {
+  border-color: #c06a78;
+}
+
+.card-brand {
+  padding: 2px 7px;
+  border: 1px solid rgba(200,167,125,.45);
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: .16em;
+}
+
+/* ---------- Delivery & Gift inside Checkout ---------- */
+.co-ship-options {
+  margin-bottom: 18px;
+}
+
+.co-gift-box {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Payment methods ---------- */
+.pay-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pay-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(244,238,233,.16);
+  background: rgba(12,10,12,.45);
+  cursor: pointer;
+  transition: border-color .25s, background-color .25s;
+}
+
+.pay-choice:hover {
+  border-color: rgba(214,160,170,.45);
+}
+
+.pay-choice:has(input:checked) {
+  border-color: #c58b99;
+  background: rgba(100,29,48,.32);
+}
+
+.pay-choice input {
+  accent-color: var(--wine-light);
+  flex-shrink: 0;
+}
+
+.pay-choice-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-choice-body strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pay-choice-body small {
+  display: block;
+  margin-top: 3px;
+  color: #9d9095;
+  font-size: 10px;
+}
+
+.pay-badge {
+  font-size: 8px;
+  letter-spacing: .16em;
+  color: var(--gold);
+  border: 1px solid rgba(200,167,125,.35);
+  padding: 3px 6px;
+}
+
+.pay-panel {
+  padding-top: 8px;
+  animation: rise .3s both;
+}
+
+.pay-info {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: rgba(12,10,12,.4);
+}
+
+.pay-info p {
+  margin: 0;
+  color: #c6b9bc;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.pay-info strong {
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+/* ---------- Submit Bar ---------- */
+.co-submit-bar {
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(100,29,48,.24), rgba(16,13,16,.8));
+}
+
+.co-submit-bar .form-note {
+  margin: 0 0 18px;
+}
+
+.co-submit-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.co-submit-actions .ghost-button {
+  flex: 0 0 auto;
+  padding: 15px 18px;
+  text-align: center;
+}
+
+.co-place-btn {
+  margin-top: 0;
+  flex: 1;
+}
+
+/* ---------- Sticky Order Summary ---------- */
+.co-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.co-summary-head h2 {
+  margin: 6px 0 0;
+}
+
+.co-items {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  max-height: 310px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.co-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.co-item-thumb {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: linear-gradient(145deg, #512033, #21151c 55%, #100d10);
+}
+
+.co-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.co-item-thumb .image-placeholder span {
+  font-size: 18px;
+}
+
+.co-item-qty {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  background: rgba(16,13,16,.86);
+  border: 1px solid rgba(214,160,170,.4);
+  font-size: 9px;
+}
+
+.co-item-info h3 {
+  margin: 0 0 4px;
+  font: 500 17px/1.1 'Cormorant Garamond', serif;
+}
+
+.co-item-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.co-item-price {
+  font: 500 16px 'Cormorant Garamond', serif;
+  white-space: nowrap;
+}
+
+/* ---------- Confirmed Receipt View ---------- */
+.checkout-confirmed {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 40px 42px;
+  border: 1px solid rgba(214,160,170,.3);
+  background: linear-gradient(160deg, rgba(100,29,48,.3), rgba(16,13,16,.9) 62%);
+  text-align: center;
+  outline: none;
+  animation: rise .55s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.confirm-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 22px;
+  animation: spinIn .8s cubic-bezier(.2,.7,.2,1);
+}
+
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(.6);
+  }
+}
+
+.checkout-confirmed h2 {
+  margin: 10px 0 14px;
+  font: 500 clamp(34px, 5vw, 48px)/1 'Cormorant Garamond', serif;
+}
+
+.checkout-confirmed h2 em {
+  color: #d7a7ae;
+  font-weight: 400;
+}
+
+.confirm-lead {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: #c6b9bc;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.confirm-lead strong {
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+.confirm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.confirm-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: rgba(12,10,12,.45);
+}
+
+.confirm-facts {
+  margin: 12px 0 0;
+}
+
+.confirm-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(244,238,233,.08);
+  font-size: 11px;
+}
+
+.confirm-facts div:last-child {
+  border-bottom: 0;
+}
+
+.confirm-facts dt {
+  color: #9d9095;
+}
+
+.confirm-facts dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ivory);
+}
+
+.checkout-recap {
+  margin: 0 0 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: rgba(12,10,12,.45);
+  font-size: 12px;
+  text-align: left;
+}
+
+.checkout-recap ul {
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.checkout-recap li,
+.checkout-recap p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 7px 0;
+}
+
+.checkout-recap small {
+  color: #8f8287;
+  margin-left: 6px;
+}
+
+.checkout-recap p {
+  color: #c3b8ba;
+}
+
+.recap-total {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ivory) !important;
+  font: 500 22px 'Cormorant Garamond', serif;
+}
+
+.confirm-actions-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.confirm-actions-bar .outline-link {
+  margin-top: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1050px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .pay-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .confirm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-confirmed {
+    padding: 34px 20px 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .co-block {
+    padding: 22px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .co-submit-bar {
+    padding: 20px 18px;
+  }
+
+  .co-submit-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-block,
+  .pay-panel,
+  .checkout-confirmed,
+  .confirm-mark {
+    animation: none !important;
+  }
+}
+
+/* ---------- Print receipt ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .bag-steps,
+  .confirm-actions-bar,
+  .velora-toast,
+  .checkout-hero {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .checkout-confirmed {
+    border: 1px solid #ccc;
+    background: #fff !important;
+    color: #111 !important;
+    padding: 20px;
+  }
+
+  .confirm-card,
+  .checkout-recap {
+    border-color: #ccc;
+    background: #fff !important;
+  }
+
+  .confirm-facts dd,
+  .confirm-lead strong,
+  .recap-total,
+  .checkout-confirmed h2 {
+    color: #111 !important;
+  }
+}

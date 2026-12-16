@@ -1,0 +1,168 @@
+
+/* Main layout and spacing for the product management page */
+.manage-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 65px 6% 90px;
+}
+
+/* Main heading of the page */
+.manage-page h1 {
+  font: 500 clamp(38px, 5vw, 58px)/1.1 'Cormorant Garamond', serif;
+  margin: 10px 0;
+}
+
+/* Short description underneath the page heading */
+.manage-intro {
+  color: #827b74;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+/* Layout of the form used to add or edit products */
+.manage-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid #dedbd6;
+}
+
+/* Labels above each product information field */
+.manage-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Appearance of the text fields and description box */
+.manage-form input,
+.manage-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c9c4bd;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+/* Makes selected form fields take up the full row */
+.manage-form .wide {
+  grid-column: 1 / -1;
+}
+
+/* Places the form buttons next to each other */
+.manage-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Main appearance of the form and refresh buttons */
+.manage-actions button,
+.manage-list-heading button {
+  padding: 13px 20px;
+  border: 0;
+  background: #242321;
+  color: #fff;
+  letter-spacing: .1em;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Different appearance for secondary buttons */
+.manage-actions .secondary,
+.manage-list-heading .secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #aaa;
+}
+
+/* Layout of the current products heading and refresh button */
+.manage-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 45px 0 18px;
+}
+
+/* Heading style above the product list */
+.manage-list-heading h2 {
+  font: 400 30px 'Cormorant Garamond', serif;
+}
+
+/* Layout of each product displayed in the management list */
+.manage-product-row {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto;
+  gap: 15px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Product image size and appearance in the list */
+.manage-product-row img {
+  width: 60px;
+  height: 75px;
+  object-fit: cover;
+}
+
+/* Product name displayed in the list */
+.manage-product-row strong {
+  display: block;
+  font-size: 13px;
+}
+
+/* Smaller product information such as SKU and price */
+.manage-product-row small {
+  color: #888;
+}
+
+/* Appearance of the edit and delete buttons */
+.manage-product-row button {
+  padding: 9px 12px;
+  background: transparent;
+  border: 1px solid #aaa;
+  color: inherit;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+/* Red appearance to make the delete button stand out */
+.manage-product-row .delete {
+  border-color: #9c4c4c;
+  color: #9c4c4c;
+}
+
+/* Adjusts the form and product list for phone screens */
+@media (max-width: 650px) {
+  .manage-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .manage-form .wide {
+    grid-column: auto;
+  }
+
+  .manage-product-row {
+    grid-template-columns: 48px 1fr auto;
+  }
+
+  .manage-product-row img {
+    width: 48px;
+    height: 62px;
+  }
+
+  .manage-product-row .delete {
+    grid-column: 3;
+  }
+
+  .manage-page {
+    padding: 40px 5%;
+  }
+}

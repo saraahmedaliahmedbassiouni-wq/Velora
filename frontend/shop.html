@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Sets the page language, browser settings, description, and title -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the VÉLORA women's, men's and unisex collection.">
+  <title>Shop the Collection | VÉLORA</title>
+
+  <!-- Saves the selected category so visitors return to the same section -->
+  <script>
+    window.veloraInitialHash = window.location.hash;
+
+    if (window.veloraInitialHash) {
+      document.documentElement.classList.add('velora-waiting');
+      history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+  </script>
+
+  <!-- Loads the main styles used across the website -->
+  <link rel="stylesheet" href="velora.css">
+
+  <!-- Styles the size selection menu and size chart on this page -->
+  <style>
+    html.velora-waiting body {
+      visibility: hidden;
+    }
+
+    html.velora-waiting.velora-ready body {
+      visibility: visible;
+    }
+
+    .size-selection {
+      margin-top: 14px;
+      border-top: 1px solid #dedbd6;
+      padding-top: 12px;
+    }
+
+    .size-selection > summary {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      cursor: pointer;
+      padding: 13px 16px;
+      background: #242321;
+      color: #fff;
+      text-align: center;
+      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: 600;
+      list-style: none;
+      transition: background .2s ease;
+    }
+
+    .size-selection > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .size-selection > summary::after {
+      content: "  +";
+      font-size: 14px;
+    }
+
+    .size-selection[open] > summary::after {
+      content: "  −";
+    }
+
+    .size-selection > summary:hover {
+      background: #5a5149;
+    }
+
+    .size-selection-content {
+      padding: 14px 2px 4px;
+    }
+
+    .size-selection-content label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .size-selection-content select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #c9c4bd;
+      background: #fff;
+      color: #242321;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .size-chart {
+      margin-top: 13px;
+    }
+
+    .size-chart > summary {
+      cursor: pointer;
+      font-size: 11px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .size-chart table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 9px;
+      font-size: 11px;
+    }
+
+    .size-chart th,
+    .size-chart td {
+      padding: 7px 5px;
+      border: 1px solid #dedbd6;
+      text-align: center;
+    }
+
+    .size-chart th {
+      background: #f2f0ec;
+      color: #242321;
+      font-weight: 600;
+    }
+
+    .size-note {
+      margin: 10px 0 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #77716a;
+    }
+  </style>
+
+  <!-- Loads the styles used for buttons, animations, and other interactions -->
+  <link rel="stylesheet" href="interactions.css">
+</head>
+
+<body>
+
+  <!-- Shows the VÉLORA logo and links to the main website pages -->
+  <header class="site-header">
+    <a class="brand" href="shop.html" aria-label="VÉLORA home">
+      VÉLORA<span>THE ART OF DRESSING</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="landing.html">Home</a>
+      <a class="current" href="shop.html">Shop</a>
+      <a href="try-on.html">Try On</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <a class="header-note" href="#all">
+      THE NEW COLLECTION <span>↗</span>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- Introduces the collection with its main heading and shop link -->
+    <section class="hero">
+      <p class="eyebrow">WOMEN · MEN · UNISEX</p>
+
+      <h1>
+        Considered style.<br>
+        <em>Enduring elegance.</em>
+      </h1>
+
+      <p class="hero-copy">
+        A modern wardrobe of refined essentials, elevated silhouettes and timeless details.
+      </p>
+
+      <a class="hero-link" href="#all">
+        EXPLORE THE COLLECTION <span>↓</span>
+      </a>
+    </section>
+
+    <!-- Introduces the complete collection and displays its total number of pieces -->
+    <section class="shop-intro" id="all">
+      <div>
+        <p class="eyebrow">THE COMPLETE EDIT</p>
+        <h2>Shop all pieces</h2>
+      </div>
+
+      <p class="intro-note">
+        50 considered pieces<br>
+        Designed to be worn your way
+      </p>
+    </section>
+
+    <!-- Lets visitors jump directly to the product category they want -->
+    <nav class="category-nav" aria-label="Shop categories">
+      <a class="active" href="#all">All Pieces</a>
+      <a href="#womens-tops">Women&#x27;s Tops</a>
+      <a href="#mens-tops">Men&#x27;s Tops</a>
+      <a href="#womens-bottoms">Women&#x27;s Bottoms</a>
+      <a href="#mens-bottoms">Men&#x27;s Bottoms</a>
+      <a href="#dresses-jumpsuits">Dresses &amp; Jumpsuits</a>
+      <a href="#outerwear">Outerwear</a>
+      <a href="#shoes">Shoes</a>
+      <a href="#bags">Bags</a>
+      <a href="#accessories">Accessories</a>
+    </nav>
+
+    <!-- Displays all products belonging to the women's tops category -->
+    <section class="catalog-section" id="womens-tops" data-category-section="Women&#x27;s Tops">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Women&#x27;s Tops</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Women&#x27;s Tops">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays all products belonging to the men's tops category -->
+    <section class="catalog-section" id="mens-tops" data-category-section="Men&#x27;s Tops">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Men&#x27;s Tops</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Men&#x27;s Tops">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays all products belonging to the women's bottoms category -->
+    <section class="catalog-section" id="womens-bottoms" data-category-section="Women&#x27;s Bottoms">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Women&#x27;s Bottoms</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Women&#x27;s Bottoms">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays all products belonging to the men's bottoms category -->
+    <section class="catalog-section" id="mens-bottoms" data-category-section="Men&#x27;s Bottoms">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Men&#x27;s Bottoms</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Men&#x27;s Bottoms">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays all dresses and jumpsuits available in the collection -->
+    <section class="catalog-section" id="dresses-jumpsuits" data-category-section="Dresses &amp; Jumpsuits">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Dresses &amp; Jumpsuits</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Dresses &amp; Jumpsuits">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays jackets, coats, and other outerwear products -->
+    <section class="catalog-section" id="outerwear" data-category-section="Outerwear">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Outerwear</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Outerwear">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays all shoes available in the collection -->
+    <section class="catalog-section" id="shoes" data-category-section="Shoes">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Shoes</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Shoes">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays all bags available in the collection -->
+    <section class="catalog-section" id="bags" data-category-section="Bags">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Bags</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Bags">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+    <!-- Displays accessories such as the smaller finishing pieces -->
+    <section class="catalog-section" id="accessories" data-category-section="Accessories">
+      <div class="section-heading">
+        <p class="eyebrow">THE VÉLORA COLLECTION</p>
+        <h2>Accessories</h2>
+      </div>
+
+      <div class="product-grid" data-product-grid="Accessories">
+        <p class="api-loading">Loading the collection…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shows the brand message, useful links, and copyright information -->
+  <footer class="site-footer">
+    <a class="brand" href="shop.html">
+      VÉLORA<span>THE ART OF DRESSING</span>
+    </a>
+
+    <p>Quiet confidence. Lasting style.</p>
+
+    <div class="footer-links">
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <small>© 2026 VÉLORA.</small>
+  </footer>
+
+  <!-- Loads the product shop functionality and website animations -->
+  <script src="shop.js" defer></script>
+  <script src="motion.js" defer></script>
+
+</body>
+</html>

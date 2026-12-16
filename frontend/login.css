@@ -1,0 +1,317 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #181818;
+  color: #f5f2ee;
+  font-family: "Libre Caslon Text", Georgia, serif;
+}
+
+a {
+  color: #f5f2ee;
+  text-decoration: none;
+}
+
+svg {
+  fill: none;
+  stroke: #f5f2ee;
+  stroke-width: 1.4;
+}
+
+.top-bar {
+  background: #4a1d25;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  padding: 0 48px;
+  border-bottom: 1px solid #262626;
+}
+
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  letter-spacing: 7px;
+}
+
+nav a {
+  margin: 0 18px;
+  font-size: 15px;
+}
+
+.icons {
+  display: flex;
+  gap: 28px;
+}
+
+.icons a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.icons svg {
+  width: 24px;
+  height: 24px;
+}
+
+main {
+  display: flex;
+  min-height: 690px;
+}
+
+.left {
+  width: 50%;
+  background: linear-gradient(135deg, #2a1015, #1a1a1a);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 72px;
+}
+
+.small-title {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #b9b3ad;
+  margin-bottom: 18px;
+}
+
+.left h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 88px;
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin: 16px 0 36px;
+}
+
+.left ul {
+  list-style: none;
+}
+
+.left li {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.left li span {
+  color: #c9848f;
+  margin-right: 8px;
+}
+
+.right {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+form {
+  width: 420px;
+}
+
+h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 46px;
+  font-weight: 400;
+}
+
+.subtitle {
+  color: #b9b3ad;
+  font-size: 14px;
+  margin: 6px 0 30px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #b9b3ad;
+  margin-bottom: 8px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  color: #f5f2ee;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 10px 0;
+  margin-bottom: 36px;
+  outline: none;
+}
+
+input:focus {
+  border-bottom-color: #f5f2ee;
+}
+
+.password-box {
+  position: relative;
+}
+
+#showBtn,
+#showPasswordBtn,
+#showConfirmBtn {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #b9b3ad;
+  cursor: pointer;
+  user-select: none;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: #f5f2ee;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: #6b1f2c;
+}
+
+#message,
+#verifyMessage {
+  min-height: 30px;
+  font-size: 14px;
+  padding-top: 8px;
+}
+
+.signin-btn {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  color: #f5f2ee;
+  border: 1px solid #f5f2ee;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.signin-btn:hover {
+  background: #f5f2ee;
+  color: #181818;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #7d7772;
+  font-size: 13px;
+  margin: 28px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #444;
+}
+
+.social {
+  display: flex;
+  gap: 14px;
+}
+
+.social button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #1f1f1f;
+  color: #f5f2ee;
+  border: 1px solid #333;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.social button:hover {
+  border-color: #f5f2ee;
+}
+
+.social svg {
+  width: 18px;
+  height: 18px;
+  stroke: none;
+}
+
+.register {
+  text-align: center;
+  color: #b9b3ad;
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 90px;
+  padding: 34px;
+  border-top: 1px solid #262626;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 15px;
+}
+
+.feature svg {
+  width: 42px;
+  height: 42px;
+}
+
+.feature span {
+  font-size: 14px;
+  color: #ddd6cf;
+}
+
+.line {
+  width: 1px;
+  height: 40px;
+  background: #999;
+}
+
+header { position: sticky; top: 0; z-index: 1000; background: #181818; }

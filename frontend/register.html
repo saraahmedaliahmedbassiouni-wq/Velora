@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | VÉLORA</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="interactions.css">
+</head>
+
+<body>
+
+  <div class="top-bar">Free shipping on orders over $100 ✦</div>
+
+  <header>
+    <a href="landing.html" class="logo">VÉLORA</a>
+
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="try-on.html">Try On</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="icons">
+      <a href="login.html">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16" y1="16" x2="21" y2="21"/>
+        </svg>
+      </a>
+
+      <a href="login.html">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>
+        </svg>
+      </a>
+
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 8h12l-1 13H7z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        (<span data-cart-count>0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="left">
+      <p class="small-title">JOIN THE VÉLORA EXPERIENCE</p>
+
+      <h1>Begin Your<br>Journey</h1>
+
+      <p class="tagline">a wardrobe of timeless elegance.</p>
+
+      <ul>
+        <li><span>✦</span> Discover considered collections</li>
+        <li><span>✦</span> Save your favourite pieces</li>
+        <li><span>✦</span> Enjoy a more personal shopping experience</li>
+      </ul>
+    </section>
+
+    <section class="right">
+      <form id="registerForm">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+          Join VÉLORA and discover timeless style.
+        </p>
+
+        <label for="name">FULL NAME</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="Your full name"
+          required
+          autocomplete="name"
+        >
+
+        <label for="email">EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email"
+        >
+
+        <label for="password">PASSWORD</label>
+        <div class="password-box">
+          <input
+            type="password"
+            id="password"
+            placeholder="8+ characters, 1 uppercase, 1 number"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          >
+          <span id="showPasswordBtn">SHOW</span>
+        </div>
+
+        <label for="confirmPassword">CONFIRM PASSWORD</label>
+        <div class="password-box">
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Enter your password again"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          >
+          <span id="showConfirmBtn">SHOW</span>
+        </div>
+
+        <p id="message" aria-live="polite"></p>
+
+        <button type="submit" class="signin-btn">
+          Create Account →
+        </button>
+
+        <p class="register">
+          Already a member?
+          <a href="login.html">Sign in</a>
+        </p>
+
+      </form>
+
+      <form id="verifyForm" hidden>
+
+        <h2>Verify Your Email</h2>
+
+        <p class="subtitle">
+          Enter the 6-digit code we sent to <span id="verifyEmail"></span>
+        </p>
+
+        <label for="code">VERIFICATION CODE</label>
+        <input
+          type="text"
+          id="code"
+          placeholder="000000"
+          required
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="one-time-code"
+        >
+
+        <p id="verifyMessage" aria-live="polite"></p>
+
+        <button type="submit" class="signin-btn">
+          Verify →
+        </button>
+
+        <p class="register">
+          Didn't get the code?
+          <a href="#" id="resendBtn">Send again</a>
+        </p>
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="feature">
+      <svg viewBox="0 0 32 32">
+        <rect x="2" y="9" width="17" height="12"/>
+        <path d="M19 13h6l4 4v4H19z"/>
+        <circle cx="8" cy="23" r="2.5"/>
+        <circle cx="24" cy="23" r="2.5"/>
+      </svg>
+      <p>Free Shipping<br><span>On orders over $100</span></p>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="feature">
+      <svg viewBox="0 0 32 32">
+        <path d="M6 16a10 10 0 1 0 3-7"/>
+        <path d="M6 4v6h6"/>
+      </svg>
+      <p>Easy Returns<br><span>Within 14 days</span></p>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="feature">
+      <svg viewBox="0 0 32 32">
+        <rect x="7" y="14" width="18" height="14" rx="2"/>
+        <path d="M11 14v-4a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <p>Secure Payments<br><span>Shop with confidence</span></p>
+    </div>
+
+  </footer>
+
+  <script src="motion.js" defer></script>
+  <script src="register.js" defer></script>
+  <script src="cart-count.js" defer></script>
+
+</body>
+</html>

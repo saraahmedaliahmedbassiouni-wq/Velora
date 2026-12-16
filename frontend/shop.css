@@ -1,0 +1,444 @@
+
+/* Loads the fonts used for headings and regular text */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* Main colors used throughout the website */
+:root {
+  --wine: #641d30;
+  --wine-light: #8b354b;
+  --ink: #100d10;
+  --charcoal: #211c20;
+  --muted: #b8aeb0;
+  --ivory: #f4eee9;
+  --line: rgba(244,238,233,.15);
+  --gold: #c8a77d;
+}
+
+/* Makes element sizes easier to control */
+* {
+  box-sizing: border-box;
+}
+
+/* Makes scrolling smooth and leaves space for the header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Sets the main page background, text color, and font */
+body {
+  margin: 0;
+  color: var(--ivory);
+  background: #100d10;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Removes the default underline from links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Creates the top bar containing the logo and navigation links */
+.site-header {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 18px 6.5%;
+  border-bottom: 1px solid var(--line);
+  background: #100d10;
+}
+
+/* Controls how the VÉLORA logo looks */
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  letter-spacing: .18em;
+  line-height: .9;
+  white-space: nowrap;
+}
+
+/* Places the small brand tagline underneath the logo */
+.brand span {
+  display: block;
+  margin-top: 8px;
+  font: 8px 'DM Sans',sans-serif;
+  letter-spacing: .29em;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Places the navigation links next to each other */
+.main-nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+/* Controls the appearance of the navigation links */
+.main-nav a,
+.header-note {
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #d4c9ca;
+}
+
+/* Changes the link color when hovered or selected */
+.main-nav a:hover,
+.main-nav .current {
+  color: #d6a0aa;
+}
+
+/* Gives the collection announcement its gold color */
+.header-note {
+  color: var(--gold);
+}
+
+/* Adds space between the announcement and its arrow */
+.header-note span {
+  margin-left: 8px;
+}
+
+/* Creates the large introduction section at the top of the shop */
+.hero {
+  min-height: 430px;
+  padding: 90px 8% 76px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #76283e 0%, #391521 37%, #100d10 78%);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Styles the small labels above section titles */
+.eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+/* Controls the main heading in the introduction section */
+.hero h1 {
+  margin: 22px 0 14px;
+  font: 500 clamp(48px,7vw,82px)/.94 'Cormorant Garamond',serif;
+  letter-spacing: -.025em;
+}
+
+/* Gives emphasized words in the main heading a different color */
+.hero h1 em {
+  color: #d7a7ae;
+  font-weight: 400;
+}
+
+/* Controls the description underneath the main heading */
+.hero-copy {
+  max-width: 480px;
+  margin: 22px auto 30px;
+  color: #c6b9bc;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Styles the link that takes visitors to the collections */
+.hero-link {
+  display: inline-block;
+  padding: 13px 19px;
+  border: 1px solid rgba(214,160,170,.6);
+  color: #f0dce0;
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+/* Adds space between the collection link and its arrow */
+.hero-link span {
+  margin-left: 14px;
+}
+
+/* Places the shop title and its description on opposite sides */
+.shop-intro {
+  padding: 66px 6.5% 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+/* Styles the main titles above the product collections */
+.shop-intro h2,
+.section-heading h2 {
+  margin: 7px 0 0;
+  font: 500 42px 'Cormorant Garamond',serif;
+}
+
+/* Controls the small description beside the shop title */
+.intro-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: right;
+  letter-spacing: .08em;
+}
+
+/* Keeps the category links visible while visitors scroll */
+.category-nav {
+  position: sticky;
+  top: 88px;
+  z-index: 5;
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  padding: 17px 6.5%;
+  background: rgba(16,13,16,.96);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+/* Styles the links for each product category */
+.category-nav a {
+  flex: 0 0 auto;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #c3b8ba;
+}
+
+/* Highlights the category visitors are viewing or hovering over */
+.category-nav a:hover,
+.category-nav .active {
+  color: #d9a4ae;
+}
+
+/* Adds space around each product collection */
+.catalog-section {
+  padding: 60px 6.5% 30px;
+}
+
+/* Adds space between the collection title and its products */
+.section-heading {
+  margin-bottom: 25px;
+}
+
+/* Makes product collection titles slightly smaller */
+.section-heading h2 {
+  font-size: 36px;
+}
+
+/* Displays products in four columns on larger screens */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 34px 18px;
+}
+
+/* Makes sure each product card fits inside the grid */
+.product-card {
+  min-width: 0;
+}
+
+/* Creates the area where each product picture appears */
+.product-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: linear-gradient(145deg,#512033,#21151c 55%,#100d10);
+}
+
+/* Makes each product picture fill its image area */
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+/* Slightly enlarges the product picture when hovered over */
+.product-image:hover img {
+  transform: scale(1.045);
+}
+
+/* Creates the alternative display when a product picture is missing */
+.image-placeholder {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: rgba(245,229,229,.75);
+  background: radial-gradient(ellipse at 50% 35%,#743047,#25131c 65%,#100d10);
+}
+
+/* Displays the VÉLORA name inside the missing image area */
+.image-placeholder span {
+  font: 26px 'Cormorant Garamond',serif;
+  letter-spacing: .2em;
+}
+
+/* Styles the small product number inside the placeholder */
+.image-placeholder small {
+  font-size: 8px;
+  letter-spacing: .22em;
+  color: #d1a5ad;
+}
+
+/* Shows the placeholder whenever a product image cannot load */
+.image-missing .image-placeholder {
+  display: flex;
+}
+
+/* Places the product number in the corner of its picture */
+.product-number {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 6px 8px;
+  background: rgba(16,13,16,.72);
+  font-size: 8px;
+  letter-spacing: .1em;
+}
+
+/* Places product details on the left and the price on the right */
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 13px;
+}
+
+/* Styles the small category name above each product name */
+.product-category {
+  margin: 0 0 7px;
+  color: #c49aa2;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Controls the appearance of each product name */
+.product-info h3 {
+  margin: 0;
+  font: 500 20px/1.1 'Cormorant Garamond',serif;
+}
+
+/* Displays the product color underneath its name */
+.product-colour {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Controls the appearance and position of product prices */
+.price {
+  margin: 20px 0 0;
+  color: #eadbd9;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Creates the bottom section of the website */
+.site-footer {
+  margin-top: 70px;
+  padding: 48px 6.5%;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 0%,#3e1926,#100d10 65%);
+}
+
+/* Styles the brand message displayed in the footer */
+.site-footer p {
+  margin: 22px 0;
+  color: #c5b7ba;
+  font: italic 18px 'Cormorant Garamond',serif;
+}
+
+/* Styles the small copyright text at the bottom */
+.site-footer small {
+  color: #897e82;
+  font-size: 8px;
+  letter-spacing: .18em;
+}
+
+/* Changes the layout for medium-sized screens */
+@media (max-width: 950px) {
+  .product-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .header-note {
+    display: none;
+  }
+}
+
+/* Changes the layout to fit smaller phone screens */
+@media (max-width: 650px) {
+  .site-header {
+    padding: 17px 5%;
+    flex-wrap: wrap;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .main-nav a {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 380px;
+    padding: 75px 7%;
+  }
+
+  .shop-intro {
+    padding: 48px 5% 20px;
+  }
+
+  .shop-intro h2 {
+    font-size: 34px;
+  }
+
+  .category-nav {
+    padding: 15px 5%;
+    gap: 20px;
+  }
+
+  .catalog-section {
+    padding: 45px 5% 15px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 26px 12px;
+  }
+
+  .product-info h3 {
+    font-size: 18px;
+  }
+
+  .product-info {
+    gap: 5px;
+  }
+
+  .price {
+    font-size: 10px;
+  }
+}
+
+/* Keeps the main header at the top while scrolling */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Prevents product sections from hiding behind the sticky header */
+.catalog-section {
+  scroll-margin-top: 125px;
+}

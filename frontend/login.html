@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign In | VÉLORA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+
+  <div class="top-bar">Free shipping on orders over $100 ✦</div>
+
+  <header>
+    <a href="landing.html" class="logo">VÉLORA</a>
+
+    <nav>
+      <a href="shop.html">Shop ⌄</a>
+      <a href="try-on.html">Try On</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="icons">
+      <a href="#">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+      </a>
+      <a href="login.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 13H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        (<span data-cart-count>0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <p class="small-title">MEMBERS' EDIT</p>
+      <h1>Welcome<br>Back</h1>
+      <p class="tagline">to timeless elegance.</p>
+      <ul>
+        <li><span>✦</span> Early access to new arrivals</li>
+        <li><span>✦</span> Save your favourites to your wishlist</li>
+        <li><span>✦</span> Faster checkout &amp; order tracking</li>
+      </ul>
+    </section>
+
+    <section class="right">
+      <form id="loginForm">
+        <h2>Sign In</h2>
+        <p class="subtitle">Enter your details to access your account.</p>
+
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="email" placeholder="you@example.com">
+
+        <label>PASSWORD</label>
+        <div class="password-box">
+          <input type="password" id="password" placeholder="••••••••">
+          <span id="showBtn">SHOW</span>
+        </div>
+
+        <div class="options">
+          <label class="remember"><input type="checkbox" id="remember"> Remember me</label>
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <p id="message"></p>
+
+        <button type="submit" class="signin-btn">Sign In →</button>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social">
+          <button type="button"><b>G</b> Google</button>
+          <button type="button">
+            <svg viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.2zM14 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+            Apple
+          </button>
+        </div>
+
+        <p class="register">New to Vélora? <a href="register.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="feature">
+      <svg viewBox="0 0 32 32"><rect x="2" y="9" width="17" height="12"/><path d="M19 13h6l4 4v4H19z"/><circle cx="8" cy="23" r="2.5"/><circle cx="24" cy="23" r="2.5"/></svg>
+      <p>Free Shipping<br><span>On orders over $100</span></p>
+    </div>
+    <div class="line"></div>
+    <div class="feature">
+      <svg viewBox="0 0 32 32"><path d="M6 16a10 10 0 1 0 3-7"/><path d="M6 4v6h6"/></svg>
+      <p>Easy Returns<br><span>Within 14 days</span></p>
+    </div>
+    <div class="line"></div>
+    <div class="feature">
+      <svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="14" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/></svg>
+      <p>Secure Payments<br><span>Shop with confidence</span></p>
+    </div>
+  </footer>
+
+  <script src="motion.js" defer></script>
+  <script src="login.js" defer></script>
+  <script src="cart-count.js" defer></script>
+</body>
+</html>

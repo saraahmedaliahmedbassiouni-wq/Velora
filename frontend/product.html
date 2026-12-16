@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | VÉLORA</title>
+
+  <!-- Stylesheets used for the product details page -->
+  <link rel="stylesheet" href="velora.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="interactions.css">
+  <link rel="stylesheet" href="product.css">
+</head>
+
+<body>
+  <!-- Top navigation bar with logo and page links -->
+  <header class="site-header">
+    <a class="brand" href="landing.html">
+      VÉLORA
+      <span>THE ART OF DRESSING</span>
+    </a>
+
+    <!-- Links to the main pages of the website -->
+    <nav class="main-nav">
+      <a href="landing.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="try-on.html">Try On</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">
+        Cart <span data-cart-count>0</span>
+      </a>
+    </nav>
+
+    <!-- Link to the latest product collection -->
+    <a class="header-note" href="shop.html">THE NEW COLLECTION ↗</a>
+  </header>
+
+  <!-- Main area where the selected product details appear -->
+  <main class="product-detail-page">
+    <!-- Link back to the shop page -->
+    <a class="back-to-shop" href="shop.html">← BACK TO SHOP</a>
+
+    <!-- Product information is loaded here using JavaScript -->
+    <div id="productDetail" class="product-detail-shell">
+      <p>Loading product…</p>
+    </div>
+  </main>
+
+  <!-- Footer with brand information and copyright -->
+  <footer class="site-footer">
+    <a class="brand" href="landing.html">
+      VÉLORA
+      <span>THE ART OF DRESSING</span>
+    </a>
+
+    <p>Quiet confidence. Lasting style.</p>
+    <small>© 2026 VÉLORA.</small>
+  </footer>
+
+  <!-- Loads product information and handles product interactions -->
+  <script src="product.js" defer></script>
+
+  <!-- Adds animations and visual effects to the page -->
+  <script src="motion.js" defer></script>
+</body>
+</html>
