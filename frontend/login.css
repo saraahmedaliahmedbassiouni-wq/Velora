@@ -315,3 +315,16 @@ footer {
 }
 
 header { position: sticky; top: 0; z-index: 1000; background: #181818; }
+
+@media (max-width: 900px) {
+  header { height: auto; flex-wrap: wrap; gap: 12px; padding: 14px 20px; }
+  .logo { font-size: 26px; }
+  nav { order: 1; width: 100%; display: flex; justify-content: space-between; }
+  nav a { margin: 0; }
+  main { flex-direction: column; }
+  .left, .right { width: 100%; padding: 36px 24px; }
+  .left h1 { font-size: 52px; }
+  .left ul, .line { display: none; }
+  form { width: 100%; max-width: 420px; }
+  footer { flex-direction: column; align-items: flex-start; gap: 24px; }
+}
