@@ -1,7 +1,25 @@
 const nodemailer = require('nodemailer');
 
 const gmailPassword = () => (process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
-const isConfigured = () => Boolean(process.env.EMAIL_FROM && (gmailPassword() || process.env.BREVO_API_KEY));
+const hasScript = () => Boolean(process.env.EMAIL_SCRIPT_URL && process.env.EMAIL_SCRIPT_SECRET);
+const isConfigured = () => hasScript() || Boolean(process.env.EMAIL_FROM && (gmailPassword() || process.env.BREVO_API_KEY));
+
+async function sendWithScript(email, code) {
+  const response = await fetch(process.env.EMAIL_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret: process.env.EMAIL_SCRIPT_SECRET, email, code }),
+    signal: AbortSignal.timeout(30000)
+  });
+  const text = await response.text();
+  let result;
+  try {
+    result = JSON.parse(text);
+  } catch {
+    throw new Error(`Google script responded with ${response.status} and no JSON. Check that it is deployed with access for Anyone.`);
+  }
+  if (!result.ok) throw new Error(`Google script refused: ${result.error}`);
+}
 
 async function sendWithGmail(message) {
   const transporter = nodemailer.createTransport({
@@ -48,6 +66,8 @@ async function sendWithBrevo(message) {
 }
 
 async function sendVerificationCode(email, code) {
+  if (hasScript()) return sendWithScript(email, code);
+
   const message = {
     email,
     subject: 'Your VÉLORA verification code',
